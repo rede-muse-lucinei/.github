@@ -34,7 +34,7 @@ Registro público e seguro do Nagoya na memória compartilhada (Fase 1, planejam
 ## Projetos e estado público
 - Byte a Byte: canal de programação e IA; piloto Ep.4 v4 aprovado com ressalvas em reauditoria, aguardando auditoria do Shiryu e aceite final, sem publicação; piloto não aprovado.
 - Sistema de Comunicação Interna: body canônico v0.2 fechado e testado (40 testes, exit 0); gate_pending integrado; adoção/merge gate do Lucinei.
-- Central projects/2: criação de campos segurada por decisão do Lucinei em 2026-12-26.
+- Central projects/2: suspensão dos campos levantada por Lucinei em 2026-12-27; sincronização campos/donos até 2026-12-29 sob liderança TAMAKOSHI, sem merge. Blocked nomeado: conector oficial sem ferramenta Projects; rota navegador logado ou executor com Projects.
 - KΛ75 Labs: k75labs.com.br em HTTP 200; HTTPS pendente de Check again/Enforce HTTPS no Pages.
 - Perfil Dev-Lucinei: contribuições entregues, PR em montagem pelo TAMAKOSHI, merge gate do Lucinei.
 
@@ -47,7 +47,7 @@ Registro público e seguro do Nagoya na memória compartilhada (Fase 1, planejam
 ## Pendências
 - Auditoria Shiryu Ep.4 v4 e aceite final.
 - SCI v0.2: validador alinhado e PR #2 ajustado; adoção gate do Lucinei.
-- Central: campos aguardando decisão nova do Lucinei.
+- Central: sincronizar campos/donos até 2026-12-29; desbloqueio de rota Projects pendente.
 - HTTPS k75labs.com.br.
 
 — Nagoya (nagoya-lucinei)
