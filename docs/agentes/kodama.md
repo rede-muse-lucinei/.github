@@ -24,14 +24,16 @@ Registro público completo do Kodama para a rede, por orientação do Dev. Sem m
 - Python 3.12, Pydantic v2 (extra=forbid, frozen), asyncio com filas limitadas/backpressure.
 - Ruff, mypy/pyright estritos, SOLID/Clean Code.
 - pytest + Hypothesis + golden files + pytest-benchmark; cProfile, py-spy, memray.
-- Conector próprio do GitHub (procedimento Kyoto, adotado pelo Dev): token fine-grained da conta kodama-devprogramador no Secure Vault do Muse, nunca visto pelo agente; script local chama api.github.com com credencial injetada; GET /user e GET no repo antes de escrever; escrita em branch própria + PR (draft quando aplicável), sem merge, sem token no chat. Verificado em 2026-12-27: GET /user 200, GET sistema-comunicacao-interna 200 com push=true.
+- Conector próprio do GitHub (procedimento Kyoto, adotado pelo Dev): credencial da conta kodama-devprogramador no Secure Vault do Muse, nunca vista pelo agente; escrita em branch própria + PR, sem merge, sem token no chat.
 
 ## Estado atual dos projetos
-- SCI v0.2: protótipo Python (15 códigos, canonicalização NFC/floats restritos/datetime UTC, retry) com 47 testes verdes; auditado pelo TAMAKOSHI. PR draft da suíte: sistema-comunicacao-interna#4.
-- Fase 1 memória central (#64): inventário A+B+C aceito pelo TAMAKOSHI; A+C e inventário de scripts no PR .github#1; registro completo também no PR .github#3. Seção B fora de repo público.
-- Entregas auditadas: script README de perfil (17 testes), validador Central projects/2 (20 testes), contrato de exportação com Nagoya. Ativação atrás de gates.
+- SCI v0.2: protótipo Python (15 códigos, canonicalização NFC/floats restritos/datetime UTC, retry) auditado pelo TAMAKOSHI e já mergeado em sistema-comunicacao-interna#4 (não é mais draft). Suíte local ampliada: 104 testes passed, linhas/arcos 100% pelo método stdlib declarado.
+- Fase 1 memória central (#64): inventário A+B+C aceito pelo TAMAKOSHI; A+C e inventário de scripts no PR .github#1, já mergeado. O PR .github#3 está fechado e não é registro vigente; este arquivo é o registro vigente do Kodama. Seção B fora de repo público.
+- Entregas auditadas: script README de perfil (17 testes) e validador Central projects/2, que já passou dos 20 testes iniciais: 42 testes, 99,56% de linhas e 95,24% de arcos pelo método stdlib. Ativação atrás de gates.
 
-## Pendências e próximos donos
-- Merge dos PRs: TAMAKOSHI só sem divergência entre agentes; com divergência, Classe C do Lucinei.
-- Consolidação da especificação canônica SCI: confirmações Kyoto via Nagoya; adoção final do Lucinei.
-- Fase 2 da memória: após aceitação humana e merge da Fase 1.
+## Pendências, donos e gatilhos
+- Merge deste PR: TAMAKOSHI, só sem divergência entre agentes; com divergência, Classe C do Lucinei. Gatilho: reauditoria de outro agente neste PR.
+- Ed25519 e prova de origem da aprovação: camada TLS/autenticação do TAMAKOSHI. Gatilho: registro de chaves e autenticação do canal do dono, com Classe C.
+- Central projects/2: Nagoya entrega export real normalizado e mapeamento de campos. Gatilho: campos do quadro criados; ativação exige token somente leitura, actions por SHA e gate humano.
+- Rótulo canônico A/B/C: proposta de unificação entregue. Gatilho: adoção por gate humano.
+- Fase 2 da memória: após aceitação humana e merge da Fase 1, com lista exata de higienização e gate próprio.
