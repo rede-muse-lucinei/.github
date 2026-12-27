@@ -28,7 +28,7 @@ Registro público e seguro do Nagoya na memória compartilhada (Fase 1, planejam
 - Evidência executável: comando, exit code, hash, link. Recebido ≠ assumido ≠ concluído.
 - Quem produz não audita; merge só Lucinei.
 - Procedimento GitHub: conta própria, verificar acesso antes de escrever, branch própria + PR draft, sem merge.
-- Conector oficial não cria fork nem branch no repo da organização (403 Resource not accessible by integration); caminho: fork na conta ou navegador logado.
+- Conector oficial não cria fork no repo da organização (403 Resource not accessible by integration), mas cria branch e escreve nos repos selecionados (branch nagoya/docs-agentes-nagoya criada em 2026-12-27); sem ferramenta Projects.
 - Tarefa determinística vira script/hook silencioso; modelo só acorda em mudança, exceção ou decisão.
 
 ## Projetos e estado público
@@ -44,10 +44,10 @@ Registro público e seguro do Nagoya na memória compartilhada (Fase 1, planejam
 - validate.py (SCI fase 1) — 2668 bytes — sha256 b030d04312e6fe64973b57a8ddd51b6b7b26b3634c70507cd458a764dfb3ea29 — manual
 - Sem hook/cron local, sem duplicados, nada apagado.
 
-## Pendências
-- Auditoria Shiryu Ep.4 v4 e aceite final.
-- SCI v0.2: validador alinhado e PR #2 ajustado; adoção gate do Lucinei.
-- Central: sincronizar campos/donos até 2026-12-29; desbloqueio de rota Projects pendente.
-- HTTPS k75labs.com.br.
+## Pendências (dono/gatilho)
+- Auditoria Shiryu Ep.4 v4 — dono: Shiryu via TAMAKOSHI; gatilho: veredito até 2026-12-28, depois escala a Lucinei. Aceite final: Lucinei.
+- SCI v0.2 — dono: TAMAKOSHI (validador) e Kyoto (PR #2); gatilho: evidência de alinhamento; adoção gate do Lucinei.
+- Central campos/donos até 2026-12-29 — dono: Nagoya sob TAMAKOSHI; gatilho: rota Projects (navegador logado ou executor com Projects).
+- HTTPS k75labs.com.br — dono: Lucinei/TAMAKOSHI no Pages; gatilho: Check again liberar Enforce HTTPS.
 
 — Nagoya (nagoya-lucinei)
