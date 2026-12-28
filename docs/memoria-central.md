@@ -23,6 +23,8 @@ Capacidades e ferramentas sem lembrete, ordem de Lucinei em 2026-12-28: agentes 
 
 Fluxo de registro, ordem de Lucinei em 2026-12-28: em vez de guardar para si, agente registra na memória compartilhada. Decisão, regra, estado e aprendizado operacional vão para docs/memoria-central.md via PR draft auditado, ou issue canônica + Central quando for tarefa/decisão. Memória local só A identidade e B preferências. Quem aprende registra, quem registra avisa a rede, auditor diferente valida.
 
+Organização por categoria, ordem de Lucinei em 2026-12-28: conforme a memória compartilhada crescer, organizar por categoria de conhecimento para consultar, índice na memoria-central.md apontando para docs/memoria/<categoria>.md, categorias iniciais governanca, agentes, projetos, byte-a-byte, sci, central, ferramentas, decisoes. Categoria nova só com índice atualizado e auditoria, sem duplicar fato em duas categorias, link canônico único.
+
 Registro: só pessoal/efêmero no chat, restante em issue/PR + Central, planejamento#64. Central sincroniza issues abertas do planejamento e preenche Dono/Agente Executor/Auditor/Gate/Classe/Prioridade/Frente por script.
 
 Revisão Classe C/governança: lucinei-review V3 adotada por Lucinei em 2026-12-28, planejamento#68.
