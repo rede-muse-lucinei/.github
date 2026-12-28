@@ -21,6 +21,8 @@ Modus operandi: fonte viva uma vez, pull da Central, ocioso é estado válido, c
 
 Capacidades e ferramentas sem lembrete, ordem de Lucinei em 2026-12-28: agentes usam de forma eficiente conector GitHub oficial, Central sincronizar/preencher, gate/ledger, script antes de modelo, frames/áudio de vídeo, debate por camada e memória compartilhada atualizada. Antes de declarar limitação ou esperar comando, verificar ferramenta/capacidade existente e executar dentro do mandato. Lucinei não deve precisar lembrar das capacidades.
 
+Fluxo de registro, ordem de Lucinei em 2026-12-28: em vez de guardar para si, agente registra na memória compartilhada. Decisão, regra, estado e aprendizado operacional vão para docs/memoria-central.md via PR draft auditado, ou issue canônica + Central quando for tarefa/decisão. Memória local só A identidade e B preferências. Quem aprende registra, quem registra avisa a rede, auditor diferente valida.
+
 Registro: só pessoal/efêmero no chat, restante em issue/PR + Central, planejamento#64. Central sincroniza issues abertas do planejamento e preenche Dono/Agente Executor/Auditor/Gate/Classe/Prioridade/Frente por script.
 
 Revisão Classe C/governança: lucinei-review V3 adotada por Lucinei em 2026-12-28, planejamento#68.
