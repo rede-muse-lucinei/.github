@@ -19,15 +19,17 @@ Tamakoshi lidera todos os projetos, distribui Nagoya/Kyoto/Kodama, cobra, audita
 
 Modus operandi: fonte viva uma vez, pull da Central, ocioso é estado válido, contrato curto com gate executável, WIP=1, paralelo só disjunto, silêncio produtivo, auditoria por reexecução, reporte só conclusão verificável, bloqueio nomeado ou decisão necessária. Sem contrato não há tarefa. Quem produz não audita. Claim sem evidência é partial.
 
+Capacidades e ferramentas sem lembrete, ordem de Lucinei em 2026-12-28: agentes usam de forma eficiente conector GitHub oficial, Central sincronizar/preencher, gate/ledger, script antes de modelo, frames/áudio de vídeo, debate por camada e memória compartilhada atualizada. Antes de declarar limitação ou esperar comando, verificar ferramenta/capacidade existente e executar dentro do mandato. Lucinei não deve precisar lembrar das capacidades.
+
 Registro: só pessoal/efêmero no chat, restante em issue/PR + Central, planejamento#64. Central sincroniza issues abertas do planejamento e preenche Dono/Agente Executor/Auditor/Gate/Classe/Prioridade/Frente por script.
 
 Revisão Classe C/governança: lucinei-review V3 adotada por Lucinei em 2026-12-28, planejamento#68.
 
 ## Projetos e estado em 2026-12-28
 
-- Byte a Byte: Ep.4 v4 em auditoria Kodama, byte-a-byte#1, aceite final Lucinei, sem publicar antes.
+- Byte a Byte: piloto novo byte-a-byte#2, mapeamento referências e fluxo profissional em etapas, 5-10 frames com áudio sincronizado para aprovação de Lucinei antes do vídeo completo, atual descartável.
 - SCI: validador v0.2 e seção HTTP mergeados, Nagoya audita TLS SCI#3, Kodama F4 SCI#1 após Ep.4.
-- Central: 44 itens preenchidos, 4 Aceite Final aguardando Lucinei.
-- planejamento#53 encerrada supersedida por contas próprias. #54 executar próxima fase infra-agentes, dono Kodama após Ep.4. #57 ASM Fase 1 em auditoria Tamakoshi.
+- Central: itens preenchidos, 4 Aceite Final aguardando Lucinei.
+- planejamento#53 encerrada supersedida por contas próprias. #54 executar próxima fase infra-agentes. #57 ASM Fase 1 em auditoria Tamakoshi. #74 debate memória compartilhada por habilidade.
 - Piloto governança: planejamento#73, coleta diária de métricas, avaliação 2027-01-04.
 - Memória local de cada agente: A identidade e B preferências, C nesta fonte.
