@@ -1,0 +1,110 @@
+name: Tarefa (contrato)
+description: Trabalho com contrato, campos da Central e aceite verificável
+title: "[tarefa] Escopo: ação"
+labels: []
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Título: `[tipo] Escopo: ação`, máx. 80 caracteres, assinado pelo agente.
+        Draft é só Status na Central (projects/2), nunca no título/corpo.
+        Labels permitidas: `gate:aguardando-decisao`, `classe-c`, `aprovado` (só Lucinei aplica `aprovado`).
+        Sem segredo, token ou caminho pessoal.
+  - type: input
+    id: dono
+    attributes:
+      label: Dono
+      description: Agente responsável (dono ≠ assignee ≠ autor)
+    validations:
+      required: true
+  - type: textarea
+    id: objetivo
+    attributes:
+      label: Objetivo
+      description: Resultado verificável, não atividade
+    validations:
+      required: true
+  - type: input
+    id: artefato
+    attributes:
+      label: Artefato
+      description: Caminho/link exato da entrega
+    validations:
+      required: true
+  - type: textarea
+    id: checks
+    attributes:
+      label: Checks de aceite
+      description: Numerados, com comando + resultado esperado/exit code; cobertura ≥90% se código
+    validations:
+      required: true
+  - type: textarea
+    id: escopo
+    attributes:
+      label: Escopo e arquivos permitidos
+      description: Inclui / não inclui / allowlist / branch
+    validations:
+      required: true
+  - type: input
+    id: stop
+    attributes:
+      label: Stop
+      description: Condição que para e escala
+    validations:
+      required: true
+  - type: input
+    id: deadline
+    attributes:
+      label: Deadline ISO
+      placeholder: "2027-01-02"
+    validations:
+      required: true
+  - type: input
+    id: canal
+    attributes:
+      label: Canal
+      description: Issue/PR + Central; chat só pessoal/efêmero
+    validations:
+      required: true
+  - type: dropdown
+    id: central-status
+    attributes:
+      label: Central — Status
+      options: [Draft, Backlog, Fazendo, Revisar, Quality Gate, Done]
+    validations:
+      required: true
+  - type: dropdown
+    id: central-tipo
+    attributes:
+      label: Central — Tipo
+      options: [tarefa, decisao, proposta, investigacao, revisao, estudo]
+    validations:
+      required: true
+  - type: dropdown
+    id: central-prioridade
+    attributes:
+      label: Central — Prioridade
+      options: [alta, media, baixa]
+    validations:
+      required: true
+  - type: input
+    id: central-agente-frente
+    attributes:
+      label: Central — Agente / Frente
+      placeholder: "Kyoto / Byte a Byte"
+    validations:
+      required: true
+  - type: textarea
+    id: decisao
+    attributes:
+      label: Decisão (se houver gate)
+      description: "Ação / Consequência / Custo / Risco / prazo ISO. Classe C: adoção, aceite final, publicação, deploy, gasto, identidade/permissão, apagar, Done, merge com divergência — só Lucinei."
+  - type: checkboxes
+    id: pre-voo
+    attributes:
+      label: Pré-voo
+      options:
+        - label: Central e issues/PRs consultados, sem duplicata
+          required: true
+        - label: Sem segredo/PII no texto
+          required: true
