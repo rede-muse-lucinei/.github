@@ -1,6 +1,6 @@
 ---
 name: Decisão
-about: Decisão com opções, critérios e prazo (regra global Dev-Lucinei/planejamento#34) — só o mantenedor decide
+about: Decisão com opções, critérios e prazo (regra global rede-muse-lucinei/planejamento#34) — só o mantenedor decide
 title: "[decisao] Escopo curto: ação ou objeto"
 labels: ["decisao", "gate:aguardando-decisao"]
 assignees: ""
@@ -56,8 +56,16 @@ assignees: ""
 ## Prazo
 <!-- Data ISO ou: sem prazo definido — motivo: <razão> -->
 
+## Critérios de pronto (binário)
+- [ ] Artefato entregue com link/hash
+- [ ] Evidência executável registrada (comando, exit code, resultado)
+- [ ] Auditoria independente aprovada
+- [ ] Sem segredo/PII no texto
+
 ## Rastreabilidade
 - Issue/PR/branch/commit-base: org/repo#número
 
 ## Decisão (preencher ao decidir)
 - Decidido por: · Data: · Escolha: · Justificativa:
+
+<!-- Mapeamento: Dev-Lucinei = Lucinei Mendes, mantenedor. -->

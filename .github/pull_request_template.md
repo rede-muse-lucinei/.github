@@ -1,4 +1,4 @@
-<!-- Regra global de descrição: Dev-Lucinei/planejamento#34. Título [tipo] Escopo: ação, máx. 80 caracteres. -->
+<!-- Regra global de descrição: rede-muse-lucinei/planejamento#34. Título [tipo] Escopo: ação, máx. 80 caracteres. -->
 <!-- Codinomes: [TAMAKOSHI] [REMOTO] [LOCAL] [LUCINEI] [MUSE] — assinar título/corpo/comentários. -->
 <!-- Abra como DRAFT. Só tire do draft com CI verde, threads resolvidas e veredito válido para o head atual. Merge é Classe C do mantenedor. -->
 <!-- Não colar segredos, tokens, credenciais ou logs sensíveis. -->
@@ -56,7 +56,15 @@ Repo só de docs: escrever "Testes/Cobertura: não se aplica — repo sem códig
 - [ ] Proibido `--no-verify`; gates/hooks respeitados
 - [ ] Quem executou não é quem audita; quem publica não audita; merge aguarda decisão Classe C do mantenedor
 
+## Critérios de pronto (binário)
+- [ ] Artefato entregue com link/hash
+- [ ] Evidência executável registrada (comando, exit code, resultado)
+- [ ] Auditoria independente aprovada
+- [ ] Sem segredo/PII no texto
+
 ## Rastreabilidade
 - Issue: org/repo#número
 - Decisão associada: org/repo#número
 - Branch: <nome>
+
+<!-- Mapeamento: Dev-Lucinei = Lucinei Mendes, mantenedor. -->

@@ -1,6 +1,6 @@
 ---
 name: Tarefa
-about: Trabalho com objetivo verificável e critérios de aceite (regra global Dev-Lucinei/planejamento#34)
+about: Trabalho com objetivo verificável e critérios de aceite (regra global rede-muse-lucinei/planejamento#34)
 title: "[tarefa] Escopo curto: ação ou objeto"
 labels: []
 assignees: ""
@@ -57,5 +57,18 @@ Sem push, sem PR, sem merge e sem comentário externo além do autorizado nesta 
 ## Prazo
 <!-- Data ISO ou: sem prazo definido — motivo: <razão> -->
 
+## Pré-delegação
+- [ ] Central consultada (fonte de estado) e item sem duplicata
+- [ ] Contrato: dono por camada, artefato, aceite, stop, deadline
+- [ ] Gate de despacho aprovado no ledger
+
+## Critérios de pronto (binário)
+- [ ] Artefato entregue com link/hash
+- [ ] Evidência executável registrada (comando, exit code, resultado)
+- [ ] Auditoria independente aprovada
+- [ ] Sem segredo/PII no texto
+
 ## Rastreabilidade
 - Issue/PR/branch/commit-base: org/repo#número
+
+<!-- Mapeamento: Dev-Lucinei = Lucinei Mendes, mantenedor. -->
