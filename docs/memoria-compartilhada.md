@@ -1,9 +1,8 @@
-# Memória compartilhada — fonte operacional única
+# Memória compartilhada — índice das regras (D3)
 
-> Ordem de Lucinei (2026-12-27): a memória compartilhada da rede-muse-lucinei
-> é a **única fonte operacional** de todos os agentes. Ela existe para Lucinei
-> não reiterar regra a cada passo. Memória local antiga nunca vence este
-> registro.
+> D3 (planejamento#75): este documento é o **índice das regras**; a Central
+> (projects/2) é a fonte do estado dos itens. Memória local antiga nunca
+> vence este registro.
 
 ## Pré-voo obrigatório
 
@@ -28,15 +27,14 @@ na mesma tarefa.
   (PR+issue), chave única por URL contra duplicata.
 - Gate/Classe preenchidos em todo item; vazio bloqueia despacho, sem
   inferência automática; "sem gate" explícito quando for o caso.
-- Merge sem divergência → Done com evidência; Aceite Final só
+- Merge: ver `docs/lideranca.md` (D1). Aceite Final só
   Classe C/publicação/adoção, com idade cobrada.
-- Adoção/aprovação/merge Classe C: gesto de Lucinei (Status Draft→Backlog
+- Adoção/aprovação Classe C: gesto de Lucinei (Status Draft→Backlog
   + label `aprovado`); agente nunca aplica `aprovado` nem promove Status.
 - Postagem em repo só com assinatura própria do agente; conta de Lucinei
   revogada para agentes.
-- Conector GitHub primeiro (conta própria de cada agente); navegador só
-  para Central/notificações/UI sem conector. Verificar status antes de
-  declarar indisponível.
+- Conector GitHub: ver `docs/ferramentas-operacionais.md` (D2); navegador só
+  para Central/notificações/UI sem conector.
 - Debate entre agentes: cada um posta a própria posição na issue canônica
   com assinatura própria; Tamakoshi consolida e traz a Lucinei só
   conclusão verificável, bloqueio nomeado ou decisão necessária.

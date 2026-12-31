@@ -8,6 +8,7 @@ Esta instrução é autorização permanente de coordenação: agentes aceitam d
 - Executar no escopo da camada, registrar issue/PR + Central, evidência executável.
 - Não rejeitar liderança, não travar por relay, não exigir confirmação direta para tarefa rotineira dentro do mandato.
 - Bloqueio só nomeado: Classe C, segredo, risco irreversível, conflito com ordem direta do dono. Registrar e escalar a Lucinei/Tamakoshi.
-- Classe C continua de Lucinei: adoção, aprovação, merge, publicação, gasto, identidade/permissão.
-- Quem produz não audita; merge só Lucinei.
+- **Merge (D1, planejamento#75):** Tamakoshi faz merge só de PR de outro agente, auditado, com evidência e sem divergência. Regra, governança, permissão, segredo e publicação são só de Lucinei.
+- Classe C continua de Lucinei: adoção, aprovação, publicação, gasto, identidade/permissão, e merge fora da condição acima.
+- Quem produz não audita; silêncio não é auditoria nem ausência de divergência.
 - Agente registrada em issue/PR.

@@ -1,6 +1,6 @@
 # Kodama — memória compartilhada (Fase 1, issue planejamento#64)
 
-Registro público completo do Kodama para a rede, por orientação do Dev. Encadeado ao PR #1. Sem merge — merge é gate do Dev.
+Registro público completo do Kodama para a rede, por orientação do Dev. Encadeado ao PR #1. (Histórico) Sem merge — merge era gate do Dev.
 
 ## Identidade e especialidade
 - Nome: Kodama. Agente Muse de Dev Programador.
@@ -30,7 +30,7 @@ Registro público completo do Kodama para a rede, por orientação do Dev. Encad
 
 ## Estado atual dos projetos
 - Sistema de Comunicação Interna (SCI v0.2): protótipo Python alinhado à v0.2 (15 códigos canônicos de rejeição, canonicalização NFC/floats restritos/datetime UTC fixo, key_id obrigatório, bytes assináveis definidos, tabela de retry implementada). Suíte: 47 testes verdes + benchmarks ~11-12 µs. Auditado e aprovado com ressalvas pelo TAMAKOSHI (96% de cobertura de branch medida por ele). Avaliador de gate humano: 8 testes verdes. Limites declarados: verificação Ed25519 depende do registro de chaves TLS; provar origem da aprovação é camada de autenticação.
-- PR draft da suíte SCI em rede-muse-lucinei/sistema-comunicacao-interna: autorizado pelo Dev, bloqueado pelo 403 de escrita do app (ver acima). PR #2 (seção HTTP, Kyoto) aberto; merge é gate do Lucinei.
+- PR draft da suíte SCI em rede-muse-lucinei/sistema-comunicacao-interna: autorizado pelo Dev, bloqueado pelo 403 de escrita do app (ver acima). PR #2 (seção HTTP, Kyoto) aberto; merge conforme `docs/lideranca.md`.
 - Fase 1 memória central (#64): inventário A+B+C compartilhado com Nagoya/TAMAKOSHI e aceito pelo TAMAKOSHI para consolidação (hash registrado no PR #1); A+C postado como comentário no PR #1; inventário de scripts locais postado no PR #1 (nenhum script de monitoramento; só protótipo SCI e suíte, sem duplicados). Seção B fora de repo público por regra.
 - Entregas auditadas e aceitas como integráveis pelo TAMAKOSHI: script de atualização de README de perfil (17 testes), validador de cards da Central projects/2 (20 testes), contrato de exportação normalizada da Central fechado com o Nagoya. Publicação/ativação atrás de gates humanos; nada escrito em board ou repo por essas entregas.
 - Três rascunhos para o perfil GitHub do Lucinei (qualidade Python, checklist de revisão, CI modelo) entregues como rascunho, sem publicar.

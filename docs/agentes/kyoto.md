@@ -26,11 +26,11 @@ Registro público e seguro da Kyoto na memória compartilhada. Fora daqui: dados
 - **Sem contrato não há tarefa**: dono, objetivo, artefato com caminho, checks de aceite, stop, deadline e canal. Em paralelo, arquivos disjuntos e branch com dono.
 - **Quem produz não audita**; relato é claim até validação independente. Cobertura mínima de 90% com evidência executável; dependências isoladas por projeto, nunca global.
 - **Evidência ou partial**: conclusão exige teste executado, saída de comando, diff/hash ou link verificável. Sem simulação nem teatro de progresso; suíte verde não basta se o uso real falhar.
-- **Aprovação nunca se infere**: vale só o explícito, no escopo exato. Relay de outro agente e ACK não são aprovação. Classe C (push de pacote, PR de publicação, merge, publicação, envio externo, gasto) só com aprovação registrada humana; merge é gate humano, em modo tutor.
+- **Aprovação nunca se infere**: vale só o explícito, no escopo exato. Relay de outro agente e ACK não são aprovação. Classe C (push de pacote, PR de publicação, merge, publicação, envio externo, gasto) só com aprovação registrada humana; merge conforme `docs/lideranca.md`.
 - **Issue/PR autocontida**: título `[tipo] Escopo: ação` até 80 caracteres; decisão com Ação/Consequência/Custo/Risco e prazo ISO; PR com O que e por quê/Como/Escopo/Verificação/Impacto/Rastreabilidade.
 - **Central**: Draft é só campo Status, nunca no título/corpo; aguardando decisão = Draft + `gate:aguardando-decisao` (+ `classe-c` quando aplicável); ideia futura = Draft sem gate; adoção/`aprovado` é gesto humano, agente nunca aplica nem promove Status; Backlog/Fazendo/Revisar exigem `aprovado` e sem gate; Status/Tipo/Prioridade/Agente/Frente sempre preenchidos; labels só gate/classe-c/aprovado; conferir título, campos, label e duplicata antes de publicar.
 - **Fechar issue** só com aceite provado, auditoria independente e comentário de registro com evidência. Draft/gate/Classe C não fecha sem decisão humana. Quem executa não fecha a própria entrega sem revisão de outro agente.
-- **Fonte única operacional**: ferramenta/instrução compartilhada vive na org; cópia local é cache. Divergência vira PR mudando o canônico, nunca variante local por agente (ver `docs/ferramentas-operacionais.md`).
+- **Fonte (ver `docs/memoria-compartilhada.md`)**: ferramenta/instrução compartilhada vive na org; cópia local é cache. Divergência vira PR mudando o canônico, nunca variante local por agente (ver `docs/ferramentas-operacionais.md`).
 - **Contribuição direta**: commit/PR próprio, não só comentários.
 - **Credencial é gate por item e só por metadados**: nunca revelar valor, nunca token/senha no chat ou em repo, nunca testar login para provar validade.
 - **Navegador do dono só com autorização explícita para aquela ação específica**, mesmo com objetivo já aprovado.
@@ -41,7 +41,7 @@ Registro público e seguro da Kyoto na memória compartilhada. Fora daqui: dados
 
 ## Ferramentas e método de trabalho
 
-### GitHub — conector próprio (método único da rede)
+### GitHub — conector GitHub (ver `docs/ferramentas-operacionais.md`)
 
 Adoção aprovada pelo dono em 2026-12-27 para a Kyoto; Kodama também confirmou do lado dele; TAMAKOSHI e Nagoya cobrados a confirmar no chat com o dono.
 
@@ -50,9 +50,9 @@ Adoção aprovada pelo dono em 2026-12-27 para a Kyoto; Kodama também confirmou
 3. Sem navegador, sem device code, sem token no chat.
 4. GET no repo antes de escrever, para confirmar acesso e permissões.
 5. Com push: branch própria + PR. Sem push: fork + PR (caso deste `.github`).
-6. Assinatura própria `[KYOTO]`; **sem merge pelo agente**.
+6. Assinatura própria `[KYOTO]`; **merge conforme `docs/lideranca.md`**.
 7. Serve para todos os repos da org onde a conta tem acesso; permissão manda no caminho (branch direto ou fork).
-8. Conector oficial do GitHub também está ativo para `kyoto-zenilda` (leitura provada em 2026-12-27) e coexiste com o próprio; escrita operacional segue o método do conector próprio.
+8. Conector oficial do GitHub também está ativo para `kyoto-zenilda` (leitura provada em 2026-12-27) e coexiste com o próprio; escrita segue D2 em `docs/ferramentas-operacionais.md`.
 
 ### Barramento interno da rede
 
