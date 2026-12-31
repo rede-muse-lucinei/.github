@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Vigia da Central (Project 1 de Dev-Lucinei) para o agente Muse.
+"""Vigia da Central (Project 2 de rede-muse-lucinei) para o agente Muse.
 
 Implementação própria a partir do contrato da issue planejamento#48.
 Script puro, sem modelo: lê a Central via GitHub API (GraphQL), compara
@@ -25,13 +25,12 @@ BASE = os.path.dirname(os.path.abspath(__file__))
 SNAPSHOT = os.environ.get("VIGIA_SNAPSHOT") or os.path.join(
     BASE, "vigia-snapshot-muse.json")
 FIXTURE = os.environ.get("VIGIA_FIXTURE")
-HELPER_DIR = os.path.expanduser(
-    "~/workspace/custom-connectors/custom.github/bin")
+HELPER_DIR = os.environ.get("GITHUB_API_HELPER_DIR", ".")  # helper local declarado no README
 
 QUERY = """
 query($cursor: String) {
-  user(login: "Dev-Lucinei") {
-    projectV2(number: 1) {
+  organization(login: "rede-muse-lucinei") {
+    projectV2(number: 2) {
       items(first: 100, after: $cursor) {
         totalCount
         pageInfo { hasNextPage endCursor }
@@ -91,7 +90,7 @@ def ler_central():
             raise RuntimeError(f"GraphQL: {texto[:300]}")
         if status != 200:
             raise RuntimeError(f"GraphQL HTTP {status}")
-        pagina = resp["data"]["user"]["projectV2"]["items"]
+        pagina = resp["data"]["organization"]["projectV2"]["items"]
         for node in pagina["nodes"]:
             conteudo = node.get("content")
             if not conteudo:

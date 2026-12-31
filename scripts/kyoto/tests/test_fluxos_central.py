@@ -38,6 +38,7 @@ class TestFluxos(unittest.TestCase):
         self.assertEqual(len(lento["problemas"]), 3)
 
     # 2 campainha (mecanismo real da fila, base temporária)
+    @unittest.skipUnless(os.environ.get("FILA_CONTRATOS_PATH") and os.path.exists(os.environ["FILA_CONTRATOS_PATH"]), "dependência externa FILA_CONTRATOS_PATH ausente (declarada)")
     def test_campainha_toca_e_le(self):
         with tempfile.TemporaryDirectory() as base:
             aviso = fc.tocar_campainha("tamakoshi", "progresso", "fluxos prontos",

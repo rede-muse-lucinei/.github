@@ -74,7 +74,9 @@ def avaliar_vigia(saida, intervalo_poll_s, wake_fila_s=300):
 
 # 2 — Campainha: delega ao mecanismo real da fila de contratos (#25)
 def _fila():
-    caminho = os.path.expanduser("~/workspace/fila-contratos/fila_contratos.py")
+    caminho = os.environ.get("FILA_CONTRATOS_PATH", "")  # dependência externa declarada; sem ela, mecanismo indisponível
+    if not caminho or not os.path.exists(caminho):
+        raise RuntimeError("FILA_CONTRATOS_PATH não definido/inexistente: dependência externa declarada no README")
     spec = importlib.util.spec_from_file_location("fila_contratos", caminho)
     modulo = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(modulo)

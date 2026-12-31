@@ -5,8 +5,8 @@ Limpeza de memória só após aceite final de Lucinei.
 
 | Script | Função | Dependências |
 |---|---|---|
-| `vigia_muse.py` | Vigia somente leitura da Central (GraphQL), compara snapshot e reporta mudança | Python 3 stdlib; token via ambiente/cofre, nunca no código |
-| `fluxos_central.py` | Mecanismos locais dos 14 fluxos da Central (planejamento#49), validação sem publicar | Python 3 stdlib |
+| `vigia_muse.py` | Vigia somente leitura da Central rede-muse-lucinei Project 2 (GraphQL), compara snapshot e reporta mudança | Python 3 stdlib; helper local via `GITHUB_API_HELPER_DIR` declarado, token via ambiente/cofre, nunca no código |
+| `fluxos_central.py` | Mecanismos locais dos 14 fluxos da Central (planejamento#49), validação sem publicar | Python 3 stdlib; mecanismo de fila depende de `FILA_CONTRATOS_PATH` externo declarado (artefato #25), sem caminho pessoal fixo |
 | `checar_antes_despachar.py` | Pré-voo anti-duplicata: busca issue/PR existente antes de despachar | Python 3 stdlib + helper local `github_api` (fora do repo, credencial no cofre); caminho via `GITHUB_API_HELPER_DIR` |
 | `sanitizar.py` | Scanner/redator de segredos e dados pessoais em texto | Python 3 stdlib |
 | `tests/test_fluxos_central.py` | Testes dos fluxos da Central | unittest stdlib |

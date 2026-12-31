@@ -9,7 +9,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-SCRIPT = Path(__file__).resolve().parent / "sanitizar.py"
+SCRIPT = Path(__file__).resolve().parent.parent / "sanitizar.py"
 SEGREDO = "valor-sintetico-de-teste-123"
 
 
