@@ -128,7 +128,7 @@ def faltas_comentario(corpo):
     # Só cobra veredito de quem se declara auditoria (Tipo: auditoria/
     # veredito ou abertura "[AGENTE] Auditoria"), não de quem só cita o tema.
     declara = re.search(r"tipo:\s*(auditoria|veredito)", b) or re.search(
-        r"\[[A-Z]+\]\s+auditoria\b", corpo or "")
+        r"\[[A-Z]+\]\s+auditoria\b", corpo or "", re.IGNORECASE)
     if declara:
         for falta in faltas_auditoria(corpo):
             if falta not in faltas:
