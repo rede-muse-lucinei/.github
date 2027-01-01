@@ -127,8 +127,9 @@ def faltas_comentario(corpo):
             faltas.append(f"comentário sem campo `{campo}`")
     # Só cobra veredito de quem se declara auditoria (Tipo: auditoria/
     # veredito ou abertura "[AGENTE] Auditoria"), não de quem só cita o tema.
-    declara = re.search(r"tipo:\s*(auditoria|veredito)", b) or re.search(
-        r"\[[A-Z]+\]\s+auditoria\b", corpo or "", re.IGNORECASE)
+    sem_codigo = re.sub(r"`[^`]*`", "", corpo or "")
+    declara = re.search(r"tipo:\s*(auditoria|veredito)", norm(sem_codigo)) or re.search(
+        r"\[[A-Z]+\]\s+auditoria\b", sem_codigo, re.IGNORECASE)
     if declara:
         for falta in faltas_auditoria(corpo):
             if falta not in faltas:
