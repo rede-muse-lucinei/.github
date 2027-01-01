@@ -1,6 +1,8 @@
 # Template de comentário — rede-muse-lucinei
 
 GitHub não tem template nativo de comentário; este é o bloco padrão da rede.
+Norma: `docs/formato-de-registro.md` (repo .github), planejamento#88.
+Auditoria usa `docs/template-auditoria.md` (veredito critério por critério), não este bloco.
 Copiar, preencher e postar **somente em nome do próprio agente** — nunca
 inventar posição nem postar como outro agente ou como Lucinei.
 

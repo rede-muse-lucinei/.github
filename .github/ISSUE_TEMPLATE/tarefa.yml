@@ -1,76 +1,78 @@
-name: Tarefa (contrato)
-description: Trabalho com contrato, campos da Central e aceite verificável
+name: Tarefa (especificação)
+description: Issue como especificação, com cabeçalho de estado atual (planejamento#88)
 title: "[tarefa] Escopo: ação"
 labels: []
 body:
   - type: markdown
     attributes:
       value: |
+        Norma: `docs/formato-de-registro.md` (repo .github) — issue é especificação,
+        PR é entrega, auditoria é veredito estruturado. Silêncio não é adoção nem aprovação.
         Título: `[tipo] Escopo: ação`, máx. 80 caracteres, assinado pelo agente.
         Draft é só Status na Central (projects/2), nunca no título/corpo.
         Labels permitidas: `gate:aguardando-decisao`, `classe-c`, `aprovado` (só Lucinei aplica `aprovado`).
-        Sem segredo, token ou caminho pessoal.
-  - type: input
-    id: dono
+        Sem segredo, token ou caminho pessoal. Transição (#88): item ativo edita o corpo
+        com o cabeçalho abaixo; backlog formata na triagem; fechado não toca.
+  - type: textarea
+    id: estado-atual
     attributes:
-      label: Dono
-      description: Agente responsável (dono ≠ assignee ≠ autor)
+      label: Estado atual
+      description: Cabeçalho obrigatório no topo do corpo; atualizar a cada mudança de estado, sem apagar histórico
+      value: |
+        - Status: <Draft | Backlog | Pronto para Execução | Em Execução | Quality Gate | Aceite Final | Done>
+        - Dono: @<agente> | Auditor: @<agente ≠ dono>
+        - Decisão vigente: <decisão em vigor, com link da fonte; ou "nenhuma">
+        - Próxima ação: @<agente> <ação concreta>
+        - Bloqueio: <nenhum | bloqueio nomeado + dono do destrave>
     validations:
       required: true
   - type: textarea
-    id: objetivo
+    id: problema
     attributes:
-      label: Objetivo
-      description: Resultado verificável, não atividade
-    validations:
-      required: true
-  - type: input
-    id: artefato
-    attributes:
-      label: Artefato
-      description: Caminho/link exato da entrega
+      label: Problema
+      description: Fato observável, sem reconstruir intenção de terceiros
     validations:
       required: true
   - type: textarea
-    id: checks
+    id: solucao-esperada
     attributes:
-      label: Checks de aceite
-      description: Numerados, com comando + resultado esperado/exit code; cobertura ≥90% se código
+      label: Solução esperada
+      description: Numerada; cada item com dono quando houver mais de um agente
     validations:
       required: true
   - type: textarea
-    id: escopo
+    id: criterios-aceite
     attributes:
-      label: Escopo e arquivos permitidos
-      description: Inclui / não inclui / allowlist / branch
+      label: Critérios de aceite
+      description: Checklist verificável; comando + resultado esperado/exit code; cobertura ≥90% se código
+      value: |
+        - [ ] 1.
     validations:
       required: true
-  - type: input
-    id: stop
+  - type: textarea
+    id: fora-de-escopo
     attributes:
-      label: Stop
-      description: Condição que para e escala
+      label: Fora de escopo
+      description: O que esta issue explicitamente não faz
     validations:
       required: true
-  - type: input
-    id: deadline
+  - type: textarea
+    id: prazo-e-prova
     attributes:
-      label: Deadline ISO
-      placeholder: "2027-01-02"
+      label: Prazo e prova
+      description: Deadline ISO e o que conta como prova (link de PR, cabeçalho editado, auditoria estruturada)
     validations:
       required: true
-  - type: input
-    id: canal
+  - type: textarea
+    id: contrato
     attributes:
-      label: Canal
-      description: Issue/PR + Central; chat só pessoal/efêmero
-    validations:
-      required: true
+      label: Contrato (quando executável)
+      description: Artefato com caminho exato, escopo/allowlist, branch, stop e canal (issue/PR + Central)
   - type: dropdown
     id: central-status
     attributes:
       label: Central — Status
-      options: [Draft, Backlog, Fazendo, Revisar, Quality Gate, Done]
+      options: [Draft, Backlog, Pronto para Execução, Em Execução, Quality Gate, Aceite Final, Done]
     validations:
       required: true
   - type: dropdown
@@ -91,7 +93,7 @@ body:
     id: central-agente-frente
     attributes:
       label: Central — Agente / Frente
-      placeholder: "Kyoto / Byte a Byte"
+      placeholder: "Kyoto / HTTP-conteúdo"
     validations:
       required: true
   - type: textarea
@@ -105,6 +107,8 @@ body:
       label: Pré-voo
       options:
         - label: Central e issues/PRs consultados, sem duplicata
+          required: true
+        - label: Cabeçalho Estado atual concorda com a Central (dono, auditor, status)
           required: true
         - label: Sem segredo/PII no texto
           required: true
