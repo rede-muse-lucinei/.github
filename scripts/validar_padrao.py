@@ -125,7 +125,11 @@ def faltas_comentario(corpo):
     for campo in CAMPOS_COMENTARIO:
         if campo not in b:
             faltas.append(f"comentário sem campo `{campo}`")
-    if contem(b, "auditoria", "veredito"):
+    # Só cobra veredito de quem se declara auditoria (Tipo: auditoria/
+    # veredito ou abertura "[AGENTE] Auditoria"), não de quem só cita o tema.
+    declara = re.search(r"tipo:\s*(auditoria|veredito)", b) or re.search(
+        r"\[[A-Z]+\]\s+auditoria\b", corpo or "")
+    if declara:
         for falta in faltas_auditoria(corpo):
             if falta not in faltas:
                 faltas.append(falta)

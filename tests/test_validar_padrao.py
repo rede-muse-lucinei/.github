@@ -107,6 +107,13 @@ class TestValidador(unittest.TestCase):
         self.assertIn("veredito explícito", out)
         self.assertIn("critério por critério", out)
 
+    def test_comentario_cita_auditoria_sem_ser_veredito(self):
+        corpo = ("[KYOTO] Tipo: resposta Estado: aberto Evidência: exit 0 "
+                 "NÃO VISTO: norma Próximo: Kodama Gate: Classe C. "
+                 "Critérios de auditoria e veredito estruturado listados.")
+        code, out = rodar("comentario", corpo=corpo)
+        self.assertEqual((code, out), (0, ""))
+
     def test_comentario_validador_ignorado(self):
         code, out = rodar("comentario", corpo="<!-- validador-padrao --> aviso")
         self.assertEqual((code, out), (0, ""))
