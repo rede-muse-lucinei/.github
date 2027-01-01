@@ -25,7 +25,7 @@ Gate: nada | Classe C de Lucinei — opções com texto exato de aprovação
 - Aprovação só verbatim + link ou gesto visível na Central; relato não aprova.
 - Dono ≠ assignee ≠ autor; citar a fonte de cada um.
 - Central (projects/2): Status/Tipo/Prioridade/Agente/Frente sempre
-  preenchidos; labels só `gate:*`, `classe-c`, `aprovado`; Draft é só
+  preenchidos; labels só `gate:aguardando-decisao`, `classe-c`, `aprovado`; Draft é só
   Status, nunca título/corpo; `aprovado` só Lucinei.
 - Classe C de Lucinei: adoção, aceite final, publicação, deploy, gasto,
   identidade/permissão, apagar, projeto novo, escopo/arquitetura, Done,

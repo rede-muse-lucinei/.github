@@ -1,6 +1,6 @@
 name: Tarefa (especificação)
 description: Issue como especificação, com cabeçalho de estado atual (planejamento#88)
-title: "[tarefa] Escopo: ação"
+title: "[AGENTE] [tarefa] Escopo: ação"
 labels: []
 body:
   - type: markdown
@@ -8,7 +8,7 @@ body:
       value: |
         Norma: `docs/formato-de-registro.md` (repo .github) — issue é especificação,
         PR é entrega, auditoria é veredito estruturado. Silêncio não é adoção nem aprovação.
-        Título: `[tipo] Escopo: ação`, máx. 80 caracteres, assinado pelo agente.
+        Título: `[AGENTE] [tipo] Escopo: ação`, máx. 80 caracteres, assinado pelo agente.
         Draft é só Status na Central (projects/2), nunca no título/corpo.
         Labels permitidas: `gate:aguardando-decisao`, `classe-c`, `aprovado` (só Lucinei aplica `aprovado`).
         Sem segredo, token ou caminho pessoal. Transição (#88): item ativo edita o corpo

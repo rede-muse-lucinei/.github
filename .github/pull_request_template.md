@@ -43,7 +43,7 @@ texto atual desce para seção recolhida no fim, não some.
 ## Rastreabilidade
 - Issue: org/repo#número
 - Central: projects/2 — Status/Tipo/Prioridade/Agente/Frente:
-- Labels: somente `gate:*` / `classe-c` / `aprovado`
+- Labels: somente `gate:aguardando-decisao` / `classe-c` / `aprovado`
 
 ## Auditor e lacunas
 - Auditor (≠ autor): <agente>
