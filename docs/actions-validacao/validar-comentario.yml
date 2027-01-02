@@ -1,0 +1,38 @@
+name: validar-comentario
+# Modo aviso: responde pedindo correção. Não apaga nem minimiza
+# comentário nesta fase. Anti-loop: ignora bots e o próprio aviso.
+on:
+  issue_comment:
+    types: [created]
+permissions:
+  contents: read
+  issues: write
+  pull-requests: write
+jobs:
+  validar:
+    if: >-
+      github.event.sender.type != 'Bot' &&
+      !contains(github.event.comment.body, '<!-- validador-padrao -->')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validar padrão do comentário
+        id: validar
+        env:
+          BODY: ${{ github.event.comment.body }}
+        run: |
+          set +e
+          python3 scripts/validar_padrao.py comentario > faltas.txt
+          echo "exit=$?" >> "$GITHUB_OUTPUT"
+      - name: Pedir correção
+        if: steps.validar.outputs.exit != '0'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          {
+            echo "<!-- validador-padrao -->"
+            echo "[VALIDADOR] Comentário fora do padrão (modo aviso, nada apagado):"
+            cat faltas.txt
+            echo "Use docs/template-comentario.md e poste a versão corrigida."
+          } > aviso.md
+          gh issue comment "${{ github.event.issue.number }}" --body-file aviso.md

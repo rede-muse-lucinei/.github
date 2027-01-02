@@ -1,0 +1,38 @@
+name: validar-issue
+# Modo aviso: comenta faltas e aplica label gate se existir.
+# Não fecha issue automaticamente nesta fase.
+on:
+  issues:
+    types: [opened, edited]
+permissions:
+  contents: read
+  issues: write
+jobs:
+  validar:
+    if: github.event.sender.type != 'Bot'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validar padrão da issue
+        id: validar
+        env:
+          TITLE: ${{ github.event.issue.title }}
+          BODY: ${{ github.event.issue.body }}
+        run: |
+          set +e
+          python3 scripts/validar_padrao.py issue > faltas.txt
+          echo "exit=$?" >> "$GITHUB_OUTPUT"
+      - name: Avisar faltas
+        if: steps.validar.outputs.exit != '0'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          {
+            echo "<!-- validador-padrao -->"
+            echo "[VALIDADOR] Issue fora do padrão (modo aviso, nada fechado):"
+            cat faltas.txt
+            echo "Corrija título/contrato/Central editando a issue."
+          } > aviso.md
+          gh issue comment "${{ github.event.issue.number }}" --body-file aviso.md
+          gh issue edit "${{ github.event.issue.number }}" \
+            --add-label "gate:aguardando-decisao" || true

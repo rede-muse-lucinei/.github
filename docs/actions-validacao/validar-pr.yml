@@ -1,0 +1,19 @@
+name: validar-pr
+# Check falha fora do padrão. Virar required check na proteção da
+# main é gesto de admin (Lucinei); sem isso é aviso visível no PR.
+on:
+  pull_request:
+    types: [opened, edited, synchronize]
+permissions:
+  contents: read
+jobs:
+  validar:
+    if: github.event.sender.type != 'Bot'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validar padrão do PR
+        env:
+          TITLE: ${{ github.event.pull_request.title }}
+          BODY: ${{ github.event.pull_request.body }}
+        run: python3 scripts/validar_padrao.py pr
