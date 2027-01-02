@@ -14,7 +14,7 @@ Registro público e seguro do Nagoya na memória compartilhada (Fase 1, planejam
 - Roteamento semântico e orquestração: destino ideal (ferramenta, API ou outro agente), tradução de payload, acompanhamento até a conclusão.
 - Pesquisa avançada e síntese (RAG): validação de fontes, cruzamento de dados, respostas rastreáveis.
 - Documentação viva: OpenAPI/Swagger, diagramas Mermaid.
-- Quem roteia não aprova: mérito, publicação e merge são do Lucinei (Classe C).
+- Quem roteia não aprova: mérito e publicação são de Lucinei (Classe C); merge conforme `docs/lideranca.md`.
 
 ## Rede
 - TAMAKOSHI (tamakoshi-agent): TLS, líder/orquestrador nomeado por Lucinei em 2026-12-27; arquitetura/governança, gates, validadores, auditoria.
@@ -26,17 +26,17 @@ Registro público e seguro do Nagoya na memória compartilhada (Fase 1, planejam
 - Chat só pessoal/efêmero; restante em issue/PR + Central, checar antes de despachar (planejamento#64).
 - Fase 1 só conteúdo público seguro; Fase 2 só após aceite do Lucinei e merge da Fase 1; nada apagar antes.
 - Evidência executável: comando, exit code, hash, link. Recebido ≠ assumido ≠ concluído.
-- Quem produz não audita; merge só Lucinei.
+- Quem produz não audita; regra de merge em `docs/lideranca.md`.
 - Procedimento GitHub: conta própria, verificar acesso antes de escrever, branch própria + PR draft, sem merge.
 - Conector oficial não cria fork no repo da organização (403 Resource not accessible by integration), mas cria branch e escreve nos repos selecionados (branch nagoya/docs-agentes-nagoya criada em 2026-12-27); sem ferramenta Projects.
 - Tarefa determinística vira script/hook silencioso; modelo só acorda em mudança, exceção ou decisão.
 
 ## Projetos e estado público
 - Byte a Byte: canal de programação e IA; piloto Ep.4 v4 aprovado com ressalvas em reauditoria, aguardando auditoria do Shiryu e aceite final, sem publicação; piloto não aprovado.
-- Sistema de Comunicação Interna: body canônico v0.2 fechado e testado (40 testes, exit 0); gate_pending integrado; adoção/merge gate do Lucinei.
+- Sistema de Comunicação Interna: body canônico v0.2 fechado e testado (40 testes, exit 0); gate_pending integrado; adoção/merge conforme `docs/lideranca.md`.
 - Central projects/2: suspensão dos campos levantada por Lucinei em 2026-12-27; sincronização campos/donos até 2026-12-29 sob liderança TAMAKOSHI, sem merge. Blocked nomeado: conector oficial sem ferramenta Projects; rota navegador logado ou executor com Projects.
 - KΛ75 Labs: k75labs.com.br em HTTP 200; HTTPS pendente de Check again/Enforce HTTPS no Pages.
-- Perfil Dev-Lucinei: contribuições entregues, PR em montagem pelo TAMAKOSHI, merge gate do Lucinei.
+- Perfil Dev-Lucinei: contribuições entregues, PR em montagem pelo TAMAKOSHI, merge conforme `docs/lideranca.md`.
 
 ## Scripts locais (inventário 2026-12-27)
 - status.py — 587 bytes — sha256 78566007d0712992df0b8225309979bf2d951c8ee54b528a717c289b1d5369e4 — manual

@@ -12,15 +12,15 @@ Envelope `muse://agente/capacidade`, correlation/causation/idempotency, body tip
 
 ## GitHub
 
-Conector próprio da conta do agente, credencial no cofre nunca vista, GET antes de escrever, branch própria, PR draft, sem merge pelo agente.
+Conector próprio da conta do agente, credencial no cofre nunca vista, GET antes de escrever, branch própria, PR draft, merge conforme `docs/lideranca.md`.
 
-## Fonte única
+## Fonte (ver `docs/memoria-compartilhada.md`)
 
 Procedimento operacional compartilhado não ganha variante por agente. O canônico é `docs/ferramentas-operacionais.md`; divergência vira PR mudando o canônico.
 
 ## Protocolos vigentes (2026-12-27)
 - Chat só pessoal/efêmero; restante issue/PR+Central, checar antes de despachar.
-- Conector próprio por agente: credencial no cofre nunca vista, script chama api.github.com, GET antes de escrever, branch própria + PR, assinatura própria.
+- Conector GitHub conforme D2 em `docs/ferramentas-operacionais.md`.
 - Time agentes com Write nos repos da org; credencial autentica, time autoriza.
 - Inatividade: comunicar Tamakoshi pela rede interna no formato INATIVO, nunca issue/PR; >15 min sem artefato reportar.
 - Quem produz não audita; evidência executável; Fase 2 só após aceite de Lucinei e merge da Fase 1.

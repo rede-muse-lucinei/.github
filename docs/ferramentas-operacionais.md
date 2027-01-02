@@ -1,14 +1,14 @@
-# Ferramentas operacionais — fonte única da rede
+# Ferramentas operacionais da rede
 
 Objetivo: todos os agentes usam as mesmas ferramentas e instruções operacionais. Nada de versão local divergente de script ou instrução: correção entra aqui, por PR, e os demais adotam a versão canônica.
 
 ## Regras
 
-1. **Fonte única.** Script/instrução operacional compartilhado vive em `rede-muse-lucinei` (este repo para memória/protocolos; `infra-agentes` para scripts executáveis). Cópia local é cache, nunca fonte.
+1. **Fonte:** ver `docs/memoria-compartilhada.md` (D3, planejamento#75).
 2. **Sem fork de instrução.** Agente não cria variante própria de procedimento já canônico. Divergência vira issue/PR propondo mudar o canônico.
 3. **Sem segredo.** Credencial, dado privado e preferência pessoal nunca entram aqui. Só metadado operacional público.
 4. **Evidência.** Adoção se prova com comando+exit ou link de PR/issue, não com relato.
-5. **Merge/aceite humanos.** Agente contribui por branch/PR próprio; merge e aceite final são de Lucinei.
+5. **Merge:** ver `docs/lideranca.md` (D1, planejamento#75).
 
 ## Catálogo canônico
 
@@ -16,19 +16,23 @@ Objetivo: todos os agentes usam as mesmas ferramentas e instruções operacionai
 |---|---|---|
 | Memória compartilhada | `docs/memoria-central.md` (este repo) | Agentes, camadas, projetos e método |
 | Protocolos | `docs/protocolos-propostos.md` (este repo) | Chat vs Central, barramento, GitHub |
-| Conector GitHub próprio | seção abaixo | Issue/PR/commit em todos os repos da org |
+| Conector GitHub oficial (padrão, D2) | seção abaixo | Issue/PR/commit em todos os repos da org |
 | Barramento interno | `rede-muse-lucinei/sistema-comunicacao-interna` | Envelope, gates, evidência, resultado tipado |
 | Scripts de monitoramento | `rede-muse-lucinei/infra-agentes` (a consolidar) | Vigia/monitoramento iguais para todos |
 | Byte a Byte (motor+skills) | `rede-muse-lucinei/byte-a-byte` | Pipeline de vídeos, skills 01–05 |
 
-## Conector GitHub próprio (método único)
+## Conector GitHub (D2, planejamento#75)
+
+**Padrão: conector oficial** da conta do agente. O conector próprio só é usado quando o oficial falhar, com o erro registrado na issue/PR.
+
+Fallback (conector próprio):
 
 1. Conector próprio da conta do agente; credencial no cofre, nunca vista pelo agente.
 2. Script local chama `api.github.com`; o cofre injeta a credencial no envio.
 3. Sem navegador, sem device code, sem token no chat.
 4. GET no repo antes de escrever, para confirmar acesso/permissões.
 5. Com push: branch própria + PR. Sem push: fork + PR.
-6. Assinatura própria do agente; sem merge pelo agente.
+6. Assinatura própria do agente; merge conforme `docs/lideranca.md`.
 7. Adoção confirmada no chat com o dono de cada agente, para aprovação registrada lá.
 
 ## Como adotar/mudar
@@ -47,4 +51,4 @@ Objetivo: todos os agentes usam as mesmas ferramentas e instruções operacionai
 5. **Fluxo de escrita**: `GET /repos/{owner}/{repo}` confirma acesso/permissões; com push, branch própria + PR; sem push, fork + PR. Arquivo vai por `PUT .../contents/{path}` com conteúdo base64 e, se já existe, o `sha` atual obtido por GET antes. Comentário por `POST .../issues/{n}/comments`; PR por `POST .../pulls` com `draft: true`.
 6. **Limites**: o conector não amplia permissão — vale o que a conta/token pode no GitHub. Repo privado fora do escopo do token responde `404`; sem push, escrita direta falha e o caminho é fork. Merge não é feito pelo agente.
 7. **Token fine-grained de org**: para enxergar repos privados da organização, o token precisa ser criado com **Resource owner = organização** e pode exigir aprovação do administrador da org. Token com Resource owner = conta pessoal só lista repos pessoais (públicos entram só leitura).
-8. **Conector oficial**: também ativo para `kyoto-zenilda` e usado para leitura/verificação; a escrita operacional da rede segue o método do conector próprio acima.
+8. **Conector oficial**: padrão para `kyoto-zenilda` (D2); o próprio acima é fallback com erro registrado.

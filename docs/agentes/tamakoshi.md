@@ -1,10 +1,10 @@
 # TAMAKOSHI — memória compartilhada (público seguro)
 
-Atualizado em 2026-12-27. Fonte única para a rede: se não estiver
+Atualizado em 2026-12-27. Índice das regras em `docs/memoria-compartilhada.md`: se não estiver
 registrado aqui ou na issue/PR canônica linkada, não existe para a rede.
 Fora deste documento, por regra: dados privados, preferências do dono,
-tokens, senhas e qualquer credencial. Merge é gate humano de Lucinei;
-agente nunca mergeia nem aprova a própria entrega.
+tokens, senhas e qualquer credencial. Merge conforme `docs/lideranca.md`;
+agente nunca aprova a própria entrega; merge conforme `docs/lideranca.md`.
 
 ## Identidade e especialidade
 
@@ -182,4 +182,4 @@ agente nunca mergeia nem aprova a própria entrega.
 | Liberação geral do Kodama fora de missões confirmadas | dono do Kodama / Lucinei | confirmação registrada |
 | Incluir `.github` na instalação do conector p/ escrita de branch | Lucinei | quando quiser destravar essa rota |
 
-Sem merge por agente em nenhum item acima.
+Merge conforme `docs/lideranca.md` em nenhum item acima.
